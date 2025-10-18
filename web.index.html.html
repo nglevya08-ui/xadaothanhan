@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Xã đảo Thạnh An - Du lịch</title>
+<meta name="description" content="Du lịch Xã đảo Thạnh An - Giới thiệu, địa điểm, ẩm thực, lịch trình, đánh giá, góp ý, liên hệ" />
+<style>
+/* ===== Reset & base ===== */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial;scroll-behavior:smooth;background:#eaf6fb;color:#0b3a35}
+a{color:inherit}
+button{font-family:inherit}
+
+/* ===== Background (selected Unsplash photo) ===== */
+.bg-full{
+  position:fixed;inset:0;z-index:-50;
+  background-image:url('https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=2200&q=80');
+  background-size:cover;background-position:center;
+  filter:contrast(.98) saturate(1.05) blur(.5px);
+}
+.bg-overlay{
+  position:fixed;inset:0;z-index:-49;
+  background:linear-gradient(180deg, rgba(201, 194, 66, 0.16), rgba(2,20,24,0.30));
+  box-shadow: inset 0 0 120px rgba(232, 232, 85, 0.18);
+}
+
+/* ===== Topbar (menu + music) ===== */
+.topbar{
+  position:fixed;top:18px;right:18px;z-index:80;display:flex;align-items:center;gap:10px;padding:6px;border-radius:12px;
+  background:linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+  backdrop-filter: blur(6px);box-shadow:0 10px 30px rgba(2,40,40,0.12);
+}
+.menu{display:flex;gap:8px;flex-wrap:wrap}
+.menu button{
+  background:linear-gradient(180deg,#00c7ab,#008f86);
+  color:#facc15;border:none;padding:9px 14px;border-radius:10px;font-weight:800;cursor:pointer;transition:all .18s ease;
+  box-shadow:0 6px 18px rgba(0,130,115,0.12);font-size:0.95rem;
+}
+.menu button:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(0,130,115,0.18)}
+.menu button.active{outline:3px solid rgba(0,199,171,0.12);transform:translateY(-2px)}
+
+/* music toggle */
+#musicToggle{width:44px;height:44px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(180deg,rgba(255,255,255,0.06),rgba(255,255,255,0.02));border:1px solid rgba(255,255,255,0.06);color:#fff;font-size:18px;box-shadow:0 6px 18px rgba(0,0,0,0.15)}
+
+/* ===== Hero ===== */
+.header{
+  height:100vh;display:flex;align-items:center;justify-content:center;padding:28px;position:relative;z-index:30;text-align:center;
+}
+.hero-card{
+  text-align:center;color:#fff;padding:36px;border-radius:14px;max-width:1100px;width:100%;
+  background:linear-gradient(180deg, rgba(0,0,0,0.18), rgba(0,0,0,0.08));
+  backdrop-filter: blur(6px);
+  box-shadow:0 18px 60px rgba(0,20,30,0.45);
+  position:relative;
+}
+.hero-title{
+  font-size:3.4rem;line-height:1.02;margin-bottom:8px;font-weight:800;
+  color: #f1a958; /* đổi màu chữ trang bìa sang tối */
+  text-shadow:0 8px 20px rgba(255,255,255,0.65);
+  animation:heroPop 1200ms cubic-bezier(.2,.9,.2,1);
+}
+/* tăng kích thước 2 dòng dưới slogan ~25% và đổi màu sang tối */
+.hero-sub{font-size:1.4rem;color:#d27c2c;font-style:italic;margin-bottom:8px}
+.hero-credit{color:#f4923b;font-size:1.25rem;margin-top:6px;font-weight:600}
+/* glowing behind headline */
+.hero-card::before{
+  content:"";position:absolute;left:50%;top:36%;transform:translate(-50%,-50%);
+  width:680px;height:240px;background:radial-gradient(circle at center, rgba(0,199,171,0.20), rgba(0,199,171,0.06) 30%, transparent 55%);
+  filter:blur(18px);border-radius:40px;z-index:-1;opacity:.9;
+}
+@keyframes heroPop{0%{opacity:0;transform:translateY(18px) scale(.96)}60%{opacity:1;transform:translateY(-8px) scale(1.02)}100%{transform:none}}
+
+/* ===== Main content container ===== */
+.main-wrap{position:relative;z-index:40;padding:36px 24px 80px;max-width:1200px;margin:0 auto}
+.section{
+  background:linear-gradient(180deg, rgba(255,255,255,0.98), rgba(255,255,255,0.96));
+  margin:26px 0;padding:28px;border-radius:12px;box-shadow:0 20px 50px rgba(2,40,60,0.08);
+  color:#123;transition:transform .25s ease,opacity .25s ease;
+}
+.section h2{font-size:1.9rem;color:#007f73;margin-bottom:10px}
+.section p{line-height:1.6;font-size:1.05rem;color:#234}
+
+/* ===== Tour gallery cards (improved) ===== */
+.tour-gallery{display:flex;flex-wrap:wrap;gap:18px;margin-top:12px}
+.tour-item{flex:1 1 calc(50% - 10px);background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 10px 30px rgba(2,30,40,0.06);transition:transform .28s ease}
+.tour-item:hover{transform:translateY(-8px);box-shadow:0 20px 60px rgba(2,30,40,0.12)}
+.tour-item img{width:100%;height:220px;object-fit:cover}
+.tour-item .caption{padding:12px}
+
+/* ===== Wizard (phóng to) ===== */
+.wizard{padding:22px;background:#fff;border-radius:12px;box-shadow:0 8px 24px rgba(2,30,40,0.04);margin-top:16px}
+.wizard h3{color:#00607a;font-size:1.6rem;margin-bottom:14px}
+.options{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0}
+.options button{padding:12px 18px;border-radius:10px;border:none;background:linear-gradient(180deg,#00c7ab,#008f86);color:#fff;font-weight:900;cursor:pointer;opacity:0;transform:translateX(10px);font-size:1rem}
+.options button.show{opacity:1;transform:none}
+.progress{background:#eefaf9;border-radius:18px;height:44px;margin-bottom:14px;width:100%}
+.progress-bar{background:linear-gradient(90deg,#00c7ab,#005f57);height:100%;width:0;border-radius:18px;text-align:center;color:white;font-weight:900;line-height:44px;font-size:1.05rem;transition:width .35s}
+
+/* ===== Rating (bigger + green->yellow gradient) ===== */
+.rating-block{margin:18px 0;padding:16px;border-radius:12px;background:linear-gradient(180deg,#f6fffd,#effffb);box-shadow:0 6px 18px rgba(2,30,40,0.04)}
+.rating-block p{font-weight:900;margin-bottom:10px}
+.rating-block input[type=range]{width:100%;height:40px;appearance:none;background:transparent}
+.rating-block input[type=range]::-webkit-slider-runnable-track{height:14px;border-radius:20px;background:linear-gradient(90deg,#b3ffec,#00c7ab,#ffd87a)}
+.rating-block input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;border-radius:50%;background:#fff;border:4px solid #00a88b;margin-top:-9px;box-shadow:0 6px 18px rgba(0,0,0,0.16)}
+.rating-block input[type=range]::-moz-range-track{height:14px;border-radius:20px;background:linear-gradient(90deg,#b3ffec,#00c7ab,#ffd87a)}
+.rating-block input[type=range]::-moz-range-thumb{width:32px;height:32px;border-radius:50%;background:#fff;border:4px solid #00a88b;box-shadow:0 6px 18px rgba(0,0,0,0.16)}
+.rating-result{margin-top:12px;font-size:1.15rem}
+.emoji{font-size:2.8rem}
+
+/* ===== Feedback area (text only, removed "không yêu cầu tên..." line) ===== */
+.feedback-area textarea{width:100%;min-height:120px;padding:14px;border-radius:12px;border:1px solid #d7efec;font-size:1rem;resize:vertical}
+.feedback-area .send-btn{margin-top:12px;background:linear-gradient(180deg,#00c7ab,#008f86);border:none;color:white;padding:12px 18px;border-radius:12px;font-weight:900}
+
+/* ===== Gift popup ===== */
+.gift-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:1200;align-items:center;justify-content:center}
+.gift-modal.show{display:flex}
+.gift-card{width:420px;background:linear-gradient(180deg,#fff,#f7fffd);padding:26px;border-radius:14px;text-align:center;box-shadow:0 30px 80px rgba(2,30,40,0.28);transform:scale(.95);opacity:0;transition:all .35s}
+.gift-modal.show .gift-card{transform:scale(1);opacity:1}
+.gift-icon{width:100px;height:100px;margin:6px auto 10px;background:linear-gradient(180deg,#00c7ab,#008f86);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:44px;color:white;box-shadow:0 12px 30px rgba(0,160,140,0.14)}
+
+/* ===== Map & share ===== */
+.map-wrap iframe{width:100%;height:420px;border:0;border-radius:10px;margin-top:12px}
+.share-row{display:flex;gap:8px;align-items:center;margin-top:12px}
+.share-row input{flex:1;padding:10px;border-radius:8px;border:1px solid #d6eaea}
+
+/* ===== Footer ===== */
+/* đổi màu chữ footer sang trắng như bạn yêu cầu */
+.footer-note{margin-top:14px;padding-top:14px;border-top:1px solid #e7f5f3;color:#ffffff;font-size:0.95rem;text-align:center}
+
+/* ===== Chat widget (hidden until user scrolls to Lịch trình) ===== */
+.chat-toggle {
+  position:fixed; right:22px; bottom:22px; z-index:1400;
+  width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:#ffb6c1;border:none;box-shadow:0 12px 30px rgba(0,0,0,0.18);cursor:pointer;font-size:24px;color:#6b213f;opacity:0;transform:scale(.92);transition:all .22s;
+}
+.chat-toggle.show{opacity:1;transform:scale(1)}
+.chat-window{
+  position:fixed; right:22px; bottom:86px; z-index:1400;
+  width:320px; max-width:92vw; height:400px; border-radius:12px; overflow:hidden;
+  box-shadow:0 30px 80px rgba(27,20,20,0.18); background:linear-gradient(180deg,#ffffff,#fffbfd);
+  display:none; flex-direction:column;
+}
+.chat-window.show{display:flex}
+.chat-header{padding:12px 14px;background:#fff;border-bottom:1px solid #f0e6ea;display:flex;align-items:center;gap:8px}
+.chat-header .title{font-weight:800;color:#6b213f}
+.chat-body{flex:1;padding:12px 12px;overflow:auto;background:linear-gradient(180deg,#fff,#fffdfa)}
+.chat-input{display:flex;padding:8px;border-top:1px solid #eee;gap:8px;background:#fff}
+.chat-input input{flex:1;padding:10px;border-radius:8px;border:1px solid #e8dfe3}
+
+/* message styles */
+.msg{margin:8px 0;display:flex;gap:8px;align-items:flex-end}
+.msg.user{justify-content:flex-end}
+.msg .bubble{max-width:78%;padding:8px 12px;border-radius:12px;background:#f5f5f7;font-size:0.95rem}
+.msg.bot .bubble{background:linear-gradient(180deg,#fff0f4,#fff);border:1px solid #ffdfe9;color:#6b213f}
+.msg.user .bubble{background:#ffb6c1;color:#4b1026;font-weight:700}
+
+/* ===== Footprint ===== */
+.footprint{position:absolute;width:28px;height:28px;background:url('https://cdn-icons-png.flaticon.com/512/25/25694.png') no-repeat center/contain;pointer-events:none;opacity:0.9;z-index:1500;animation:fadeMove 1s ease-out forwards}
+@keyframes fadeMove{0%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translate(12px,-28px) scale(.5)}}
+
+/* ===== Responsive ===== */
+@media (max-width:1000px){
+  .hero-title{font-size:2.4rem}
+  .tour-item{flex:1 1 100%}
+  .map-wrap iframe{height:300px}
+  .menu{gap:6px}
+}
+@media (max-width:640px){
+  .hero-card{padding:18px}
+  .hero-title{font-size:1.8rem}
+  .main-wrap{padding:16px}
+  .options button{font-size:.95rem;padding:10px 12px}
+  .map-wrap iframe{height:230px}
+  .chat-window{right:12px;left:12px;bottom:80px;width:auto}
+}
+</style>
+</head>
+<body>
+
+<!-- Background -->
+<div class="bg-full" aria-hidden="true"></div>
+<div class="bg-overlay" aria-hidden="true"></div>
+
+<!-- Topbar: menu + music -->
+<div class="topbar" role="banner" aria-label="Top controls">
+  <div class="menu" role="navigation" aria-label="Main menu">
+    <button data-target="sec-gioithieu" class="active">Giới thiệu</button>
+    <button data-target="sec-diadiem">Địa điểm</button>
+    <button data-target="sec-amthuc">Ẩm thực</button>
+    <button data-target="sec-lichtrinh">Gợi ý lịch trình</button>
+    <button data-target="sec-danhgia">Đánh giá</button>
+    <button data-target="sec-gopy">Góp ý</button>
+    <button data-target="sec-lienhe">Liên hệ</button>
+  </div>
+  <button id="musicToggle" title="Bật/Tắt nhạc" aria-pressed="false">🔇</button>
+</div>
+
+<!-- Hero -->
+<header class="header" role="banner">
+  <div class="hero-card" role="heading" aria-level="1">
+    <div class="hero-title" id="heroTitle">Thạnh An — sóng vỗ hiền hòa</div>
+    <div class="hero-sub">Người dân chân chất mặn mà tình quê</div>
+    <div class="hero-credit">Một sản phẩm giới thiệu du lịch Thạnh An do học sinh thực hiện</div>
+  </div>
+</header>
+
+<!-- Main content area -->
+<div class="main-wrap" role="main">
+
+  <!-- GIỚI THIỆU -->
+  <article id="sec-gioithieu" class="section" role="article" aria-labelledby="sec-gioithieu-title">
+    <h2 id="sec-gioithieu-title">Giới thiệu</h2>
+    <div style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+      <div style="flex:1;min-width:300px">
+        <p>Xã đảo Thạnh An yên bình giữa biển khơi. Nổi bật với làng chài mộc mạc, cảnh quan trong lành và con người thân thiện.</p>
+        <img src="https://picsum.photos/seed/thanh-an1/1000/520" alt="Thạnh An" style="border-radius:10px;margin-top:12px;box-shadow:0 12px 30px rgba(0,0,0,0.08)">
+      </div>
+      <div style="flex:1;min-width:260px">
+        <h3>Thông tin nhanh</h3>
+        <p><strong>Địa chỉ:</strong> Xã đảo Thạnh An</p>
+        <p><strong>Liên hệ mẫu:</strong> +84 9xx xxx xxx</p>
+        <p style="margin-top:8px;font-style:italic;color:#07554c">Chọn menu trên để xem phần khác.</p>
+      </div>
+    </div>
+  </article>
+
+  <!-- ĐỊA ĐIỂM -->
+  <article id="sec-diadiem" class="section" role="article" aria-labelledby="sec-diadiem-title">
+    <h2 id="sec-diadiem-title">Địa điểm tham quan</h2>
+    <p>Khám phá những địa điểm nổi bật tại Thạnh An:</p>
+    <div class="tour-gallery" aria-hidden="false">
+      <article class="tour-item" aria-labelledby="t1">
+        <img src="https://picsum.photos/seed/boke/900/600" alt="Bờ kè đá">
+        <div class="caption">
+          <h4 id="t1">Bờ kè đá</h4>
+          <p>Đi dạo buổi sáng, ngắm bình minh tuyệt đẹp. Thích hợp cho gia đình và chụp ảnh hoàng hôn.</p>
+        </div>
+      </article>
+
+      <article class="tour-item" aria-labelledby="t2">
+        <img src="https://picsum.photos/seed/chohaisan/900/600" alt="Chợ hải sản">
+        <div class="caption">
+          <h4 id="t2">Chợ hải sản</h4>
+          <p>Mua hải sản tươi và thưởng thức ngay tại chỗ—một trải nghiệm không thể bỏ qua.</p>
+        </div>
+      </article>
+
+      <article class="tour-item" aria-labelledby="t3">
+        <img src="https://picsum.photos/seed/rung/900/600" alt="Rừng ngập mặn">
+        <div class="caption">
+          <h4 id="t3">Rừng ngập mặn</h4>
+          <p>Tham quan, chụp ảnh và trải nghiệm sinh thái—tuyệt vời cho người yêu thiên nhiên.</p>
+        </div>
+      </article>
+
+      <article class="tour-item" aria-labelledby="t4">
+        <img src="https://picsum.photos/seed/duongbien/900/600" alt="Con đường ven biển">
+        <div class="caption">
+          <h4 id="t4">Con đường ven biển</h4>
+          <p>Đi bộ, đạp xe và tận hưởng không khí trong lành, ngắm biển xanh mênh mông.</p>
+        </div>
+      </article>
+    </div>
+  </article>
+
+  <!-- ẨM THỰC (mở rộng nội dung) -->
+  <article id="sec-amthuc" class="section" role="article" aria-labelledby="sec-amthuc-title">
+    <h2 id="sec-amthuc-title">Ẩm thực & đặc sản</h2>
+    <p>Hải sản tươi sống là linh hồn của ẩm thực Thạnh An. Dưới đây là vài món bạn nên thử khi đến đảo:</p>
+
+    <h4>Hàu nướng mỡ hành</h4>
+    <p>Hàu được nướng trên than hồng, phết mỡ hành thơm, rắc chút tiêu — vị béo ngậy, mằn mặn hài hòa. Thường ăn kèm muối tiêu chanh để tăng hương vị. Gợi ý: tìm quán ở gần chợ hải sản để ăn hàu thật tươi.</p>
+
+    <h4>Cháo hàu</h4>
+    <p>Món sáng ấm áp, cháo nấu nhuyễn, hàu tươi giữ vị ngọt tự nhiên, thêm hành lá và tiêu. Rất phù hợp nếu bạn muốn trải nghiệm ẩm thực địa phương nhẹ nhàng.</p>
+
+    <h4>Bạch tuộc nướng</h4>
+    <p>Bạch tuộc nhỏ được nướng trên bếp than cho lớp vỏ se nhẹ, thịt dai giòn, thường chấm muối ớt xanh hoặc nước mắm chua cay. Vị mặn mòi kèm chút khói rất ngon.</p>
+
+    <h4>Cá nâu kho tộ</h4>
+    <p>Cá tươi kho cùng nước hàng và gia vị đậm đà, có vị mằn mặn, thơm; ăn với cơm trắng là “hết sẩy”. Một số gia đình ở đảo nấu theo công thức truyền thống nên thử để cảm nhận vị quê.</p>
+
+    <p style="margin-top:10px">Gợi ý: khi ghé chợ hải sản, bạn có thể mua hải sản tươi rồi yêu cầu quán chế biến ngay — vừa rẻ vừa ngon. Hỏi người dân địa phương để tìm quán gia truyền, họ thường chỉ bạn chỗ ăn đúng vị.</p>
+
+    <img src="https://picsum.photos/seed/amthuc/1100/600" alt="Ẩm thực" style="border-radius:10px;margin-top:12px;box-shadow:0 12px 30px rgba(0,0,0,0.06)">
+  </article>
+
+  <!-- LỊCH TRÌNH (phóng to) -->
+  <article id="sec-lichtrinh" class="section" role="article" aria-labelledby="sec-lichtrinh-title">
+    <h2 id="sec-lichtrinh-title">🗺️ Gợi ý lịch trình</h2>
+    <div class="wizard" aria-live="polite">
+      <div class="progress" aria-hidden="true"><div class="progress-bar" id="progressBar">0%</div></div>
+      <div id="wizard" style="font-size:1.05rem"></div>
+      <div id="itineraryOutput" style="margin-top:16px;font-size:1.05rem"></div>
+    </div>
+    <!-- Nút chat sẽ xuất hiện khi người dùng cuộn tới phần này -->
+  </article>
+
+  <!-- KINH NGHIỆM & ĐÁNH GIÁ (đổi tên + thêm video) -->
+  <article id="sec-danhgia" class="section" role="article" aria-labelledby="sec-danhgia-title">
+    <h2 id="sec-danhgia-title">Kinh nghiệm & Đánh giá</h2>
+
+    <div style="display:flex;flex-direction:column;gap:10px;align-items:center">
+      <div style="width:100%;max-width:900px">
+        <p>Chia sẻ kinh nghiệm, cảm nhận và đánh giá của du khách khi đến với xã đảo Thạnh An. Để chân thực hơn, dưới đây là video giới thiệu bạn có thể xem:</p>
+        <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:10px;box-shadow:0 12px 30px rgba(0,0,0,0.06);margin-top:12px">
+          <!-- YouTube embed (responsive) -->
+          <iframe src="https://www.youtube.com/embed/6FNsIMW5lVY" title="Video giới thiệu Thạnh An" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%"></iframe>
+        </div>
+      </div>
+
+      <div style="width:100%">
+        <div class="rating-block" aria-label="Đánh giá website">
+          <p><b>Đánh giá Website:</b></p>
+          <input type="range" id="rateWeb" min="1" max="5" value="3" aria-valuemin="1" aria-valuemax="5">
+          <div class="rating-result" id="webResult">😐 3/5 - Bình thường</div>
+        </div>
+
+        <div class="rating-block" aria-label="Đánh giá xã đảo">
+          <p><b>Đánh giá Xã đảo Thạnh An:</b></p>
+          <input type="range" id="rateIsland" min="1" max="5" value="4" aria-valuemin="1" aria-valuemax="5">
+          <div class="rating-result" id="islandResult">😊 4/5 - Thú vị</div>
+        </div>
+
+        <p id="thanksMsg" style="color:#007f73;margin-top:8px;"></p>
+      </div>
+    </div>
+  </article>
+
+  <!-- GÓP Ý (bỏ copy link, gửi email qua EmailJS + hộp quà) -->
+  <article id="sec-gopy" class="section" role="article" aria-labelledby="sec-gopy-title">
+    <h2 id="sec-gopy-title">Góp ý của bạn</h2>
+    <div class="feedback-area">
+      <p>Vui lòng nhập góp ý:</p>
+      <textarea id="feedbackTextPopup" placeholder="Viết góp ý tại đây..."></textarea>
+      <button class="send-btn" id="sendFeedbackPopup">Gửi góp ý</button>
+      <p id="feedbackThanks" style="color:#007f73;margin-top:8px"></p>
+    </div>
+  </article>
+
+  <!-- LIÊN HỆ -->
+  <article id="sec-lienhe" class="section" role="article" aria-labelledby="sec-lienhe-title">
+    <h2 id="sec-lienhe-title">Liên hệ & Bản đồ</h2>
+    <p>Thông tin liên hệ mẫu và bản đồ vị trí xã đảo Thạnh An.</p>
+
+    <div class="map-wrap" style="margin-top:12px">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3918.6207!2d106.698!3d10.689!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31752f1b6b3eac9f%3A0x123456789!2zVOG7qyBUaMOgbmggVGjDtG4gQuG6rXkgVGjhu6c!5e0!3m2!1svi!2s!4v1600000000000!5m2!1svi!2s" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+
+    <div style="margin-top:12px"><p id="feedbackInlineMsg" style="color:#007f73"></p></div>
+  </article>
+
+  <div class="footer-note">
+    <p>© 2025 Du lịch Thạnh An — Thiết kế bởi học sinh</p>
+  </div>
+</div>
+
+<!-- Audio -->
+<audio id="bgMusic" loop>
+  <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_643b77c03c.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Gift popup -->
+<div class="gift-modal" id="giftModal" aria-hidden="true" role="dialog" aria-modal="true">
+  <div class="gift-card" role="document">
+    <div class="gift-icon">🎁</div>
+    <h3>🎉 Cảm ơn bạn!</h3>
+    <p>Chúng tôi đã nhận góp ý của bạn. Món quà tinh thần đã gửi tới bạn 💕</p>
+    <div style="margin-top:14px">
+      <button id="giftClose" class="send-btn" style="background:linear-gradient(180deg,#00c7ab,#008f86);color:#fff;border:none;padding:10px 14px;border-radius:10px;font-weight:800">Đóng</button>
+    </div>
+  </div>
+</div>
+
+<!-- Chat widget (khởi tạo but hidden, chỉ active khi scrolled to itinerary section) -->
+<button id="chatToggle" class="chat-toggle" aria-label="Mở trợ lý du lịch">💬</button>
+<div id="chatWindow" class="chat-window" role="dialog" aria-hidden="true">
+  <div class="chat-header">
+    <div style="width:42px;height:42;border-radius:10px;background:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;color:#6b213f">TA</div>
+    <div style="flex:1">
+      <div class="title" id="chatTitle">Trợ lý du lịch</div>
+      <div style="font-size:0.82rem;color:#8a6a78">Nhập yêu cầu để tạo lịch trình</div>
+    </div>
+    <button id="chatClose" title="Đóng" style="border:none;background:transparent;font-size:18px;cursor:pointer">✖️</button>
+  </div>
+  <div class="chat-body" id="chatBody" aria-live="polite">
+    <!-- messages -->
+    <div class="msg bot"><div class="bubble">Xin chào! Mình có thể giúp bạn tạo lịch trình. Thử nhập: "2 ngày, thích chụp ảnh và ăn hải sản".</div></div>
+  </div>
+  <div class="chat-input">
+    <input id="chatInput" placeholder="Nhập yêu cầu của bạn..." aria-label="Nhập tin nhắn">
+    <button id="chatSend" class="send-btn" style="padding:8px 12px;background:#6b213f;border-radius:8px;border:none;color:white">Gửi</button>
+  </div>
+</div>
+
+<script src="https://cdn.emailjs.com/sdk/3.2.0/email.min.js"></script>
+<script>
+/* ===== Menu scroll behavior (hero remains visible) ===== */
+const menuBtns = document.querySelectorAll('.menu button');
+const sections = {
+  'sec-gioithieu': document.getElementById('sec-gioithieu'),
+  'sec-diadiem': document.getElementById('sec-diadiem'),
+  'sec-amthuc': document.getElementById('sec-amthuc'),
+  'sec-lichtrinh': document.getElementById('sec-lichtrinh'),
+  'sec-danhgia': document.getElementById('sec-danhgia'),
+  'sec-gopy': document.getElementById('sec-gopy'),
+  'sec-lienhe': document.getElementById('sec-lienhe')
+};
+function clearActive(){ menuBtns.forEach(b=>b.classList.remove('active')); }
+menuBtns.forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    const target = btn.dataset.target;
+    clearActive(); btn.classList.add('active');
+    const el = sections[target];
+    if(!el) return;
+    // scroll so hero remains visible at top; scroll to element's top minus 16px
+    const rect = el.getBoundingClientRect();
+    const scrollTop = window.scrollY || window.pageYOffset;
+    const topPosition = scrollTop + rect.top - 16;
+    window.scrollTo({top: topPosition, behavior: 'smooth'});
+    // add temporary highlight
+    el.style.transition = 'box-shadow .35s ease, transform .35s ease';
+    el.style.boxShadow = '0 30px 70px rgba(0,120,100,0.12)';
+    el.style.transform = 'translateY(-6px)';
+    setTimeout(()=>{ el.style.boxShadow=''; el.style.transform=''; }, 700);
+  });
+});
+
+/* ===== on load ensure hero visible ===== */
+window.addEventListener('load', ()=>{ window.scrollTo({top:0}); });
+
+/* ===== Footprint click effect ===== */
+document.addEventListener('click', (e)=>{
+  if(e.target.closest('button') || e.target.closest('input') || e.target.closest('textarea') || e.target.closest('.menu') || e.target.closest('.gift-modal') || e.target.closest('.chat-window')) return;
+  const fp = document.createElement('div');
+  fp.className = 'footprint';
+  fp.style.left = (e.pageX - 14) + 'px';
+  fp.style.top = (e.pageY - 14) + 'px';
+  document.body.appendChild(fp);
+  setTimeout(()=> fp.remove(), 1000);
+});
+
+/* ===== Music toggle ===== */
+const bgMusic = document.getElementById('bgMusic');
+const musicToggle = document.getElementById('musicToggle');
+window.addEventListener('load', ()=>{
+  bgMusic.volume = 0.45;
+  bgMusic.play().then(()=>{ musicToggle.textContent='🔊'; musicToggle.setAttribute('aria-pressed','true'); }).catch(()=>{ musicToggle.textContent='🔇'; musicToggle.setAttribute('aria-pressed','false'); });
+});
+musicToggle.addEventListener('click', ()=>{
+  if(bgMusic.paused){ bgMusic.play().then(()=>{ musicToggle.textContent='🔊'; musicToggle.setAttribute('aria-pressed','true');}).catch(()=>{musicToggle.textContent='🔇'}); }
+  else { bgMusic.pause(); musicToggle.textContent='🔇'; musicToggle.setAttribute('aria-pressed','false'); }
+});
+
+/* ===== Ratings binding ===== */
+function bindRating(id,out,storageKey){
+  const slider = document.getElementById(id);
+  const result = document.getElementById(out);
+  try{ const v = localStorage.getItem(storageKey); if(v) slider.value = v; }catch(e){}
+  function update(){
+    const val = +slider.value;
+    let emo='',msg='';
+    if(val===5){ emo='😍'; msg='Tuyệt vời'; }
+    else if(val===4){ emo='😊'; msg='Thú vị'; }
+    else if(val===3){ emo='😐'; msg='Bình thường'; }
+    else if(val===2){ emo='😢'; msg='Chưa hài lòng'; }
+    else { emo='😭'; msg='Rất không hài lòng'; }
+    const color = val>=4 ? '#008f86' : (val===3 ? '#ffb347' : '#ff5a5a');
+    result.innerHTML = `<span class="emoji" style="color:${color}">${emo}</span> ${val}/5 - ${msg}`;
+    try{ localStorage.setItem(storageKey, val) }catch(e){}
+    const thanks = document.getElementById('thanksMsg'); if(thanks) thanks.textContent='Cảm ơn bạn đã đánh giá!';
+  }
+  slider.addEventListener('input', update);
+  update();
+}
+bindRating('rateWeb','webResult','thanh_an_rate_web_vfinal');
+bindRating('rateIsland','islandResult','thanh_an_rate_island_vfinal');
+
+
+
+/* ===== Feedback (EmailJS + sessionStorage) && gift popup ===== */
+const sendFeedbackBtn = document.getElementById('sendFeedbackPopup');
+const feedbackText = document.getElementById('feedbackTextPopup');
+const feedbackThanks = document.getElementById('feedbackThanks');
+const giftModal = document.getElementById('giftModal');
+const giftClose = document.getElementById('giftClose');
+const feedbackInlineMsg = document.getElementById('feedbackInlineMsg');
+
+// Initialize EmailJS with your public key
+try {
+  emailjs.init('YYGrb7AvLHJV5G_J6');
+} catch(e) {
+  console.warn('EmailJS init error (this is harmless if script not loaded yet):', e);
+}
+
+sendFeedbackBtn.addEventListener('click', async ()=>{
+  const txt = feedbackText.value.trim();
+  if(!txt){ alert('Vui lòng nhập góp ý trước khi gửi.'); return; }
+
+  // save locally in sessionStorage
+  try {
+    const arr = JSON.parse(sessionStorage.getItem('thanh_an_feedbacks_final')||'[]');
+    arr.push({text: txt, at: new Date().toISOString()});
+    sessionStorage.setItem('thanh_an_feedbacks_final', JSON.stringify(arr));
+  } catch(e){}
+
+  // attempt to send via EmailJS
+  const templateParams = {
+    to_email: 'nglevya08@gmail.com', // destination email you provided
+    from_name: 'Khách tham quan trang Thạnh An',
+    message: txt,
+    at_time: new Date().toLocaleString()
+  };
+
+  let emailSent = false;
+  try {
+    await emailjs.send('service_7bvm11t', 'template_88ofvms', templateParams);
+    emailSent = true;
+  } catch(err){
+    console.warn('EmailJS send failed:', err);
+  }
+
+  feedbackText.value = '';
+  feedbackThanks.textContent = 'Cảm ơn bạn đã gửi góp ý!';
+  // show gift modal with fun confetti
+  giftModal.classList.add('show'); giftModal.setAttribute('aria-hidden','false');
+
+  // small confetti particles inside modal
+  for(let i=0;i<12;i++){
+    const s = document.createElement('div');
+    s.style.position='absolute';
+    s.style.width='8px'; s.style.height='8px'; s.style.borderRadius='50%';
+    s.style.left = (40 + (Math.random()*120-60)) + '%';
+    s.style.top = (58 + Math.random()*40) + '%';
+    s.style.background = ['#b3ffec','#ffd87a','#9ad0ff','#ffb6c1','#ff6b6b'][i%5];
+    s.style.opacity = 1; s.style.zIndex = 1300;
+    giftModal.appendChild(s);
+    s.animate([
+      { transform: 'translateY(0) translateX(0) rotate(0deg)', opacity:1 },
+      { transform: `translateY(-${160 + Math.random()*80}px) translateX(${40 + Math.random()*80}px) rotate(${360*Math.random()}deg)`, opacity:0 }
+    ],{ duration: 900 + Math.random()*800, easing: 'cubic-bezier(.2,.8,.2,1)'});
+    setTimeout(()=> s.remove(), 1800);
+  }
+
+  // keep modal 3s then hide
+  setTimeout(()=>{ giftModal.classList.remove('show'); giftModal.setAttribute('aria-hidden','true'); }, 3000);
+
+  // inline feedback message for contact form area (if any)
+  if(feedbackInlineMsg){
+    feedbackInlineMsg.textContent = 'Cảm ơn! Chúng tôi đã nhận góp ý của bạn.';
+    setTimeout(()=> feedbackInlineMsg.textContent = '', 3600);
+  }
+});
+
+if(giftClose) giftClose.addEventListener('click', ()=>{ giftModal.classList.remove('show'); giftModal.setAttribute('aria-hidden','true'); });
+
+/* ===== Wizard logic (phóng to UI, kept behavior) ===== */
+const wizardEl = document.getElementById('wizard');
+const itineraryOutput = document.getElementById('itineraryOutput');
+const progressBar = document.getElementById('progressBar');
+const questions = [
+  {q:"Bạn muốn ưu tiên điều gì?",opts:["Cộng đồng dân cư","Sản phẩm du lịch","Cơ sở hạ tầng","Giá cả dịch vụ","An ninh trật tự"]},
+  {q:"Bạn dự kiến đi bao lâu?",opts:["1 ngày","2 ngày 1 đêm"]},
+  {q:"Đi bao nhiêu người?",opts:["1 người","2-3 người","3-4 người"]},
+  {q:"Mục đích chuyến đi?",opts:["Nghỉ dưỡng","Khám phá","Nghiên cứu"]},
+  {q:"Chi phí dự kiến?",opts:["5 triệu","6 triệu","7 triệu"]},
+  {q:"Đến bằng phương tiện gì?",opts:["Xe nhà","Xe bus"]}
+];
+let answers=[];let step=0;
+function updateProgress(){let percent=Math.round((step/questions.length)*100);progressBar.style.width=percent+"%";progressBar.textContent=percent+"%";}
+function renderQ(){
+  updateProgress();
+  if(step<questions.length){
+    wizardEl.innerHTML="<h3 style='font-size:1.15rem'>"+questions[step].q+"</h3>";
+    let div=document.createElement("div");div.className="options";
+    questions[step].opts.forEach((opt,i)=>{
+      let b=document.createElement("button");b.textContent=opt;
+      setTimeout(()=>{b.classList.add("show");},i*80);
+      b.onclick=()=>{answers.push(opt);step++;renderQ();};
+      div.appendChild(b);
+    });
+    wizardEl.appendChild(div);
+  }else{ showItinerary(); }
+}
+function showItinerary(){
+  updateProgress();
+  wizardEl.innerHTML="<h3 style='font-size:1.15rem'>Kết quả lịch trình</h3>";
+  let days = answers[1] === "1 ngày" ? 1 : 2;
+  let cost = answers[4];
+  let html = "<p style='font-size:1rem;'><b>Thời gian:</b> " + answers[1] + " | <b>Chi phí:</b> " + cost + "</p>";
+  html += "<table style='width:100%;border-collapse:collapse;margin-top:10px;font-size:1rem'><tr style='background:#f6f6f6'><th style='padding:8px;border:1px solid #eee;text-align:left'>Thời gian</th><th style='padding:8px;border:1px solid #eee;text-align:left'>Hoạt động</th></tr>";
+  if(days===1){
+    html+="<tr><td style='padding:8px;border:1px solid #eee'>Sáng</td><td style='padding:8px;border:1px solid #eee'>Xuất phát, ăn sáng.</td></tr>";
+    html+="<tr><td style='padding:8px;border:1px solid #eee'>Trưa</td><td style='padding:8px;border:1px solid #eee'>Đến đảo, ăn hải sản, tham quan làng chài.</td></tr>";
+    html+="<tr><td style='padding:8px;border:1px solid #eee'>Chiều</td><td style='padding:8px;border:1px solid #eee'>Dạo bờ kè, rừng ngập mặn.</td></tr>";
+    html+="<tr><td style='padding:8px;border:1px solid #eee'>Tối</td><td style='padding:8px;border:1px solid #eee'>Trở về TP.HCM.</td></tr>";
+  } else {
+    html+="<tr><td style='padding:8px;border:1px solid #eee'>Ngày 1 sáng</td><td style='padding:8px;border:1px solid #eee'>Khởi hành, đến đảo.</td></tr>";
+    html+="<tr><td style='padding:8px;border:1px solid #eee'>Ngày 1 trưa</td><td style='padding:8px;border:1px solid #eee'>Ăn hải sản, khám phá chợ.</td></tr>";
+    html+="<tr><td style='padding:8px;border:1px solid #eee'>Ngày 1 chiều</td><td style='padding:8px;border:1px solid #eee'>Check-in homestay, chụp ảnh hoàng hôn.</td></tr>";
+    html+="<tr><td style='padding:8px;border:1px solid #eee'>Ngày 1 tối</td><td style='padding:8px;border:1px solid #eee'>Ăn tối, giao lưu văn hóa.</td></tr>";
+    html+="<tr><td style='padding:8px;border:1px solid #eee'>Ngày 2 sáng</td><td style='padding:8px;border:1px solid #eee'>Tham quan rừng ngập mặn, trải nghiệm đánh bắt cá.</td></tr>";
+    html+="<tr><td style='padding:8px;border:1px solid #eee'>Ngày 2 trưa</td><td style='padding:8px;border:1px solid #eee'>Ăn trưa, chuẩn bị về lại TP.HCM.</td></tr>";
+  }
+  html += "</table>";
+  itineraryOutput.innerHTML = html;
+}
+renderQ();
+
+/* ===== keyboard nav for menu ===== */
+document.addEventListener('keydown', (e)=>{
+  const keys = ['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'];
+  if(!keys.includes(e.key)) return;
+  const activeIndex = Array.from(menuBtns).findIndex(b=> b.classList.contains('active'));
+  if(e.key === 'ArrowRight' || e.key === 'ArrowDown'){
+    const next = (activeIndex + 1) % menuBtns.length;
+    menuBtns[next].click();
+  } else if(e.key === 'ArrowLeft' || e.key === 'ArrowUp'){
+    const prev = (activeIndex - 1 + menuBtns.length) % menuBtns.length;
+    menuBtns[prev].click();
+  }
+});
+
+/* ===== reduced motion respect ===== */
+if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+  document.documentElement.style.scrollBehavior='auto';
+}
+
+/* =========================
+   Chat widget (simulated)
+   - shows toggle only when Lịch trình in view
+   - simulated responses to create itinerary
+   ========================= */
+const chatToggle = document.getElementById('chatToggle');
+const chatWindow = document.getElementById('chatWindow');
+const chatClose = document.getElementById('chatClose');
+const chatBody = document.getElementById('chatBody');
+const chatInput = document.getElementById('chatInput');
+const chatSend = document.getElementById('chatSend');
+const chatTitle = document.getElementById('chatTitle');
+
+// show chat toggle only if user scrolled to sec-lichtrinh
+const lichtrinhEl = document.getElementById('sec-lichtrinh');
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      chatToggle.classList.add('show');
+    } else {
+      chatToggle.classList.remove('show');
+      chatWindow.classList.remove('show');
+      chatWindow.setAttribute('aria-hidden','true');
+    }
+  });
+},{threshold:0.25});
+io.observe(lichtrinhEl);
+
+// toggle open/close
+chatToggle.addEventListener('click', ()=>{
+  chatWindow.classList.toggle('show');
+  chatWindow.setAttribute('aria-hidden', !chatWindow.classList.contains('show'));
+  if(chatWindow.classList.contains('show')) chatInput.focus();
+});
+
+chatClose.addEventListener('click', ()=>{
+  chatWindow.classList.remove('show');
+  chatWindow.setAttribute('aria-hidden','true');
+});
+
+// helper to append message
+function appendMsg(who, text){
+  const m = document.createElement('div');
+  m.className = 'msg ' + (who==='user' ? 'user' : 'bot');
+  const b = document.createElement('div');
+  b.className = 'bubble';
+  b.innerHTML = text.replace(/\n/g,'<br>');
+  m.appendChild(b);
+  chatBody.appendChild(m);
+  chatBody.scrollTop = chatBody.scrollHeight + 100;
+}
+
+// Very simple simulated generator: parse keywords and reply with short itinerary draft
+function generateItineraryFromText(text){
+  text = text.toLowerCase();
+  // defaults
+  let days = 1;
+  if(/2 ngày|2 ngày 1 đêm|2 ngày 1 đêm|2 ngày/i.test(text)) days = 2;
+  if(/3 ngày|3 ngày/i.test(text)) days = 3;
+  let wantsPhoto = /ảnh|chụp|ảnh đẹp|photography/.test(text);
+  let loveSeafood = /hải sản|hàu|chả|cá|seafood/.test(text);
+  let purpose = 'khám phá';
+  if(/nghỉ dưỡng|nghỉ dưỡng|relax/.test(text)) purpose='nghỉ dưỡng';
+  if(/nghiên cứu|nghiên cứu/.test(text)) purpose='nghiên cứu';
+
+  // build short plan
+  let plan = `Gợi ý lịch trình ${days} ${days>1 ? 'ngày' : 'ngày'} - mục tiêu: ${purpose}.\n\n`;
+  if(days===1){
+    plan += `Sáng: Khởi hành, ăn sáng trên đường. Đến đảo, tham quan làng chài.\n\n`;
+    plan += `Trưa: Thưởng thức hải sản tươi tại chợ (gợi ý: thử hàu nướng, cháo hàu).\n\n`;
+    plan += `Chiều: Dạo bờ kè, tham quan rừng ngập mặn${wantsPhoto ? ' — nhiều góc chụp đẹp cho bạn.' : '.'}\n\n`;
+    plan += `Tối: Trở về hoặc nghỉ ngơi tuỳ nhu cầu.`;
+  } else {
+    plan += `Ngày 1 - Sáng: Khởi hành, check-in homestay.\n\n`;
+    plan += `Ngày 1 - Trưa: Ăn hải sản, khám phá chợ địa phương.\n\n`;
+    plan += `Ngày 1 - Chiều: Chụp hoàng hôn trên bờ kè${wantsPhoto ? ' (nhiều góc ảnh đẹp).' : '.'}\n\n`;
+    plan += `Ngày 2 - Sáng: Tham quan rừng ngập mặn, trải nghiệm ngư dân.\n\n`;
+    plan += `Ngày 2 - Trưa: Ăn trưa, chuẩn bị về lại.`;
+  }
+
+  // add small tips
+  plan += `\n\nMẹo: Mang kem chống nắng, mũ, giày nhẹ, và kiểm tra tàu/xe về trước khi đặt lịch.`;
+
+  return plan;
+}
+
+chatSend.addEventListener('click', ()=>{
+  const txt = chatInput.value.trim();
+  if(!txt) return;
+  appendMsg('user', txt);
+  chatInput.value = '';
+  // small delay for bot typing feel
+  setTimeout(()=>{ appendMsg('bot','Đang tạo lịch trình cho bạn...'); chatBody.scrollTop = chatBody.scrollHeight; }, 300);
+  setTimeout(()=>{
+    // remove the "Đang tạo..." bubble
+    const nodes = Array.from(chatBody.querySelectorAll('.msg.bot .bubble'));
+    if(nodes.length) nodes[nodes.length-1].parentElement.remove();
+    const plan = generateItineraryFromText(txt);
+    appendMsg('bot', plan);
+    // also show generated itinerary in itineraryOutput area (so user can copy)
+    itineraryOutput.innerHTML = '<h3 style="font-size:1.05rem">Lịch trình do Trợ lý tạo</h3><pre style="white-space:pre-wrap;background:#f8f8f9;padding:10px;border-radius:8px;border:1px solid #eee">'+plan+'</pre>';
+  }, 900 + Math.random()*500);
+});
+
+chatInput.addEventListener('keydown',(e)=>{ if(e.key==='Enter'){ e.preventDefault(); chatSend.click(); } });
+
+/* ===== end chat widget ===== */
+
+</script>
+</body>
+</html>
